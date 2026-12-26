@@ -41,8 +41,20 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   z-index: 0;
   width: 100%;
   height: 100%;
+  background: #050e05;
   /* Allow mouse events to pass through to the WebGL canvas */
   pointer-events: auto;
+}
+/* Scene chunk loads after first paint — fade it in instead of popping */
+.scene-bg > div {
+  animation: scene-fade-in .9s ease both;
+}
+@keyframes scene-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-bg > div { animation: none; }
 }
 .scene-bg > div,
 .scene-bg canvas {
