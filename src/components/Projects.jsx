@@ -3,52 +3,64 @@ import { useState } from 'react'
 const projects = [
   {
     title: 'Wisdawn',
-    edition: '01 / 2024',
-    sub: 'React Platform',
-    desc: 'A modern web platform built with React to present content and services in a polished, user-friendly experience.',
-    img: '/wisdawn.png',
-    screenshots: ['/wisdawn.png', '/jeevalife.png', '/local guid.png', '/retro.png'],
+    edition: '01 / 05',
+    sub: 'Learning Platform',
+    desc: 'A learning platform for Class 9–12 students (ASSEB & CBSE) with coding tracks in Python, Web and Java — built with React and Firebase.',
+    img: '/projects/wisdawn.webp',
+    imgW: 900, imgH: 440,
     tags: ['React', 'Tailwind CSS', 'Firebase', 'React Router'],
-    features: ['Clean & responsive UI', 'Authentication & user profile', 'Community & resources', 'Performance optimised'],
+    features: ['Class 9–12 ASSEB/CBSE content', 'Coding tracks — Python, Web, Java', 'Authentication & user profiles', 'Wispy AI assistant (English/Assamese)'],
     live: 'https://www.wisdawn.in/',
     repo: 'https://github.com/rstdax/Wisdawn-React-New',
     cover: '#1d4ed8', accent: '#93c5fd', symbol: 'fa-layer-group',
   },
   {
+    title: 'RST',
+    edition: '02 / 05',
+    sub: 'Agency Website',
+    desc: 'Website for Royal Synergy Technology, a software, UI/UX and AI studio for startups — where I work on backend and web development.',
+    img: null,
+    tags: ['Web Development', 'Backend', 'UI/UX', 'AI Studio'],
+    features: ['Startup MVP & web-app services', 'Software, UI/UX & AI studio', 'My role: backend & web development', 'Responsive agency website'],
+    live: 'https://rstlab.netlify.app/',
+    repo: null,
+    cover: '#0f766e', accent: '#5eead4', symbol: 'fa-rocket',
+  },
+  {
     title: 'Jeeva Life',
-    edition: '02 / 2024',
-    sub: 'Firebase App',
-    desc: 'A lifestyle-focused web project showcasing a clean interface and smooth digital experience for users.',
-    img: '/jeevalife.png',
-    screenshots: ['/jeevalife.png', '/wisdawn.png', '/retro.png', '/local guid.png'],
-    tags: ['Firebase', 'React', 'Frontend', 'Auth'],
-    features: ['Realtime data sync', 'User authentication', 'Responsive design', 'Cloud hosting'],
+    edition: '03 / 05',
+    sub: 'Wellness App',
+    desc: 'A wellness companion web app with daily guided reflections to help build healthy habits, hosted on Firebase.',
+    img: '/projects/jeevalife.webp',
+    imgW: 900, imgH: 434,
+    tags: ['Firebase', 'Frontend', 'Responsive UI', 'Wellness'],
+    features: ['Daily guided reflections', 'Healthy-habit focused content', 'Clean & responsive interface', 'Firebase hosting'],
     live: 'https://jeevalife-f393a.web.app/',
     repo: 'https://github.com/rstdax/jeevalife-rst',
     cover: '#15803d', accent: '#86efac', symbol: 'fa-leaf',
   },
   {
     title: 'The Local Guide',
-    edition: '03 / 2024',
-    sub: 'Discovery App',
-    desc: 'A comprehensive local guide application that helps users discover local businesses, attractions, and services.',
-    img: '/local guid.png',
-    screenshots: ['/local guid.png', '/wisdawn.png', '/jeevalife.png', '/retro.png'],
-    tags: ['HTML', 'CSS', 'JavaScript', 'Maps API'],
-    features: ['Local business listings', 'Search & filter', 'Interactive map', 'Mobile friendly'],
+    edition: '04 / 05',
+    sub: 'Assam Culture Guide',
+    desc: 'A guide to Assamese food, festivals, traditions and culture, with an ask-about-Assam interface to explore it all.',
+    img: '/projects/local-guide.webp',
+    imgW: 900, imgH: 432,
+    tags: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+    features: ['Assamese food & festivals', 'Traditions & culture guide', 'Ask-about-Assam interface', 'Mobile-friendly layout'],
     live: 'https://shubhanbora.github.io/The-Local-Guide/',
     repo: 'https://github.com/shubhanbora/The-Local-Guide',
     cover: '#92400e', accent: '#fcd34d', symbol: 'fa-map-marked-alt',
   },
   {
     title: 'Retro Snake AI',
-    edition: '04 / 2024',
-    sub: 'Game',
-    desc: 'A classic retro-style Snake game enhanced with AI pathfinding algorithms and pixel art graphics.',
-    img: '/retro.png',
-    screenshots: ['/retro.png', '/wisdawn.png', '/jeevalife.png', '/local guid.png'],
-    tags: ['JavaScript', 'Canvas', 'AI', 'Pixel Art'],
-    features: ['AI pathfinding', 'Pixel art graphics', 'Score tracking', 'Multiple difficulty levels'],
+    edition: '05 / 05',
+    sub: 'Hackathon Game',
+    desc: 'A retro-style snake game with AI integrated into the gameplay, built at the AI Bharat hackathon.',
+    img: '/projects/retro-snake-ai.webp',
+    imgW: 900, imgH: 427,
+    tags: ['JavaScript', 'Canvas', 'Game', 'AI'],
+    features: ['AI-integrated gameplay', 'Retro arcade style', 'Canvas rendering', 'AI Bharat hackathon build'],
     live: 'https://shubhanbora.github.io/retro-snake-ai/',
     repo: 'https://github.com/shubhanbora/retro-snake-ai',
     cover: '#5b21b6', accent: '#c4b5fd', symbol: 'fa-robot',
@@ -57,12 +69,12 @@ const projects = [
 
 export default function Projects() {
   const [active, setActive]         = useState(0)
-  const [activeShot, setActiveShot] = useState(0)
   const [showDetail, setShowDetail] = useState(true)
 
-  const p    = projects[active]
-  const prev = () => { setActive((active - 1 + projects.length) % projects.length); setActiveShot(0) }
-  const next = () => { setActive((active + 1) % projects.length); setActiveShot(0) }
+  const p      = projects[active]
+  const select = (i) => { setActive(i); setShowDetail(true) }
+  const prev   = () => select((active - 1 + projects.length) % projects.length)
+  const next   = () => select((active + 1) % projects.length)
 
   return (
     <section id="projects" className="section proj-section">
@@ -87,22 +99,23 @@ export default function Projects() {
             const off   = i - active
             const abs   = Math.abs(off)
             const sign  = Math.sign(off)
-            const tx    = sign * abs * 12
-            const roty  = sign * Math.min(abs * 14, 38)
-            const scale = 1 - abs * 0.08
-            const bri   = 1 - abs * 0.22
+            const tx    = sign * abs * 10
+            const ty    = i === active ? -10 : 0
+            const roty  = sign * Math.min(abs * 12, 34)
+            const scale = 1 - abs * 0.07
             return (
               <button
                 key={pr.title}
                 className={`proj-book ${i === active ? 'proj-book--active' : ''}`}
                 style={{
                   '--cover': pr.cover, '--accent': pr.accent,
-                  transform: `translateX(${tx}px) rotateY(${roty}deg) scale(${scale})`,
-                  filter: `brightness(${bri})`,
+                  transform: `translate(${tx}px, ${ty}px) rotateY(${roty}deg) scale(${scale})`,
+                  opacity: Math.max(1 - abs * 0.18, 0.45),
                   zIndex: abs === 0 ? 10 : 10 - abs,
                 }}
-                onClick={() => { setActive(i); setActiveShot(0); setShowDetail(true) }}
+                onClick={() => select(i)}
                 aria-label={pr.title}
+                aria-pressed={i === active}
               >
                 <span className="book-ed">{pr.edition}</span>
                 <div className="book-art">
@@ -133,38 +146,36 @@ export default function Projects() {
       {/* ── Detail panel ── */}
       {showDetail && (
         <div className="container">
-          <div className="proj-detail-panel glass" style={{ borderColor: `${p.cover}44` }}>
+          <div key={p.title} className="proj-detail-panel" style={{ borderColor: `${p.cover}44` }}>
 
             {/* Close */}
             <button className="proj-detail-close" onClick={() => setShowDetail(false)} aria-label="Close">
               <i className="fas fa-times" />
             </button>
 
-            {/* LEFT: thumbnail strip + main screenshot */}
+            {/* LEFT: main screenshot (one correct image per project) */}
             <div className="proj-detail-left">
-
-              {/* Thumbnail strip */}
-              <div className="proj-thumbs">
-                {p.screenshots.slice(0, 4).map((s, i) => (
-                  <button
-                    key={i}
-                    className={`proj-thumb ${i === activeShot ? 'proj-thumb--active' : ''}`}
-                    style={i === activeShot ? { borderColor: p.accent } : {}}
-                    onClick={() => setActiveShot(i)}
+              <div className="proj-main-shot">
+                {p.img ? (
+                  <img
+                    src={p.img}
+                    alt={`${p.title} screenshot`}
+                    width={p.imgW}
+                    height={p.imgH}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div
+                    className="proj-cover-fallback"
+                    style={{ background: `linear-gradient(135deg, ${p.cover}, #04150a)` }}
+                    aria-hidden="true"
                   >
-                    <img src={s} alt={`Screenshot ${i + 1}`} />
-                  </button>
-                ))}
-                {p.screenshots.length > 4 && (
-                  <div className="proj-thumb-more">+ {p.screenshots.length - 4} More Screenshots</div>
+                    <i className={`fas ${p.symbol}`} style={{ color: p.accent }} />
+                    <span>{p.title}</span>
+                  </div>
                 )}
               </div>
-
-              {/* Main screenshot */}
-              <div className="proj-main-shot">
-                <img src={p.screenshots[activeShot]} alt={p.title} />
-              </div>
-
             </div>
 
             {/* RIGHT: info */}
@@ -211,15 +222,17 @@ export default function Projects() {
                   </p>
                   <a href={p.live} target="_blank" rel="noreferrer"
                     className="proj-link-btn proj-link-btn--primary"
-                    style={{ background: p.cover, boxShadow: `0 0 18px ${p.cover}55` }}>
+                    style={{ background: p.cover }}>
                     <i className="fas fa-external-link-alt" />
                     Live Demo
                   </a>
-                  <a href={p.repo} target="_blank" rel="noreferrer"
-                    className="proj-link-btn proj-link-btn--secondary">
-                    <i className="fab fa-github" />
-                    GitHub
-                  </a>
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noreferrer"
+                      className="proj-link-btn proj-link-btn--secondary">
+                      <i className="fab fa-github" />
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -230,11 +243,12 @@ export default function Projects() {
           {/* Dots */}
           <div className="proj-dots">
             {projects.map((pr, i) => (
-              <button key={i}
+              <button key={pr.title}
                 className={`film-dot ${i === active ? 'film-dot--on' : ''}`}
                 style={i === active ? { background: pr.accent } : {}}
-                onClick={() => { setActive(i); setActiveShot(0); setShowDetail(true) }}
+                onClick={() => select(i)}
                 aria-label={pr.title}
+                aria-pressed={i === active}
               />
             ))}
           </div>
